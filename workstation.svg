@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17171B"/>
+      <stop offset="100%" stop-color="#27211A"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.72" cy="0.32" r="0.55">
+      <stop offset="0%" stop-color="#FFA800" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFA800" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#lamp)"/>
+  <!-- Desk -->
+  <rect x="90" y="540" width="1020" height="28" rx="8" fill="#3B2E24"/>
+  <!-- Monitor -->
+  <rect x="330" y="190" width="540" height="310" rx="18" fill="#0E0E10" stroke="#45454C" stroke-width="6"/>
+  <rect x="355" y="215" width="490" height="260" rx="8" fill="#1B1C22"/>
+  <!-- Code bars on monitor -->
+  <rect x="385" y="250" width="160" height="12" rx="6" fill="#FFA800"/>
+  <rect x="385" y="280" width="290" height="10" rx="5" fill="#D84D35" opacity="0.85"/>
+  <rect x="415" y="308" width="230" height="10" rx="5" fill="#F3F3F5" opacity="0.45"/>
+  <rect x="415" y="336" width="320" height="10" rx="5" fill="#F3F3F5" opacity="0.28"/>
+  <rect x="385" y="364" width="180" height="10" rx="5" fill="#16A34A" opacity="0.7"/>
+  <!-- Monitor Stand -->
+  <rect x="575" y="500" width="50" height="40" fill="#2A2A30"/>
+  <rect x="515" y="532" width="170" height="10" rx="5" fill="#3A3A42"/>
+  <!-- Coffee Mug -->
+  <rect x="920" y="486" width="46" height="54" rx="10" fill="#FAF8F5"/>
+  <text x="600" y="645" text-anchor="middle" fill="#A0A0A5" font-family="sans-serif" font-size="20">
+    Workstation Preview — Swap with your own desk photo
+  </text>
+</svg>
