@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
   heroRole: "FULL STACK DEVELOPER",
   heroSpecialization:
     "Specialized in Full Stack Development, AI Engineering, Cloud Computing, and Modern Web Applications.",
-  portraitImage: "assets/images/profile-cutout.png?v=2",
+  portraitImage: "profile-cutout.png?v=2",
   portraitAlt: "Portrait of Tharun Kumar K",
 
   // 2. About Me Section (Zero education details — strictly skills & craft)
@@ -111,7 +111,7 @@ window.PORTFOLIO_DATA = {
       status: "Live",
       summary:
         "Modern responsive showroom web application featuring live category filtering, product quick-view modals, WhatsApp integration, and structured SEO metadata.",
-      image: "assets/images/yc-menswear.png",
+      image: "yc-menswear.png",
       tags: ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
       liveUrl: "https://tarunkumar06102005-wq.github.io/26ycmenswear/",
       codeUrl: "https://github.com/tarunkumar06102005-wq/26ycmenswear",
