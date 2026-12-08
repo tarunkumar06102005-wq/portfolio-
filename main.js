@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio Renderer, Pinned Vision Scene, Hero Particles & Interactions
+   3D Aurora Glassmorphism Renderer, 3D Card Tilt & Interactions
    ========================================================================== */
 
 (function () {
@@ -63,56 +63,23 @@
   }
 
   function renderServices() {
-    const list = document.getElementById("services-list");
-    if (!list || !Array.isArray(data.services)) return;
-    list.textContent = "";
+    const grid = document.getElementById("services-list");
+    if (!grid || !Array.isArray(data.services)) return;
+    grid.textContent = "";
 
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    data.services.forEach((item) => {
+      const card = el("article", "glass-card tilt-card service-glass-card");
+      card.appendChild(el("div", "card-sheen"));
 
-    data.services.forEach((item, idx) => {
-      const row = el("div", "service-row");
+      const top = el("div", "service-card-top");
+      top.appendChild(el("span", "service-num", item.num));
+      top.appendChild(el("span", "service-arrow-pill", "→"));
+      card.appendChild(top);
 
-      const head = el("div", "service-row-head");
-      head.appendChild(el("span", "service-num", item.num));
-      head.appendChild(el("span", "service-title", item.title));
-      head.appendChild(el("span", "service-arrow", "→"));
-      row.appendChild(head);
+      card.appendChild(el("h3", "service-title", item.title));
+      card.appendChild(el("p", "service-desc", item.description));
 
-      const descWrap = el("div", "service-desc-wrap");
-      descWrap.appendChild(el("p", "service-desc", item.description));
-      row.appendChild(descWrap);
-
-      if (canHover) {
-        descWrap.style.height = idx === 0 ? "auto" : "0px";
-        descWrap.style.opacity = idx === 0 ? "1" : "0";
-        if (idx === 0) row.classList.add("is-open");
-
-        row.addEventListener("mouseenter", () => {
-          row.classList.add("is-open");
-          descWrap.style.height = descWrap.scrollHeight + "px";
-          descWrap.style.opacity = "1";
-        });
-
-        row.addEventListener("mouseleave", () => {
-          row.classList.remove("is-open");
-          descWrap.style.height = "0px";
-          descWrap.style.opacity = "0";
-        });
-      } else {
-        row.addEventListener("click", () => {
-          const open = row.classList.toggle("is-open");
-          descWrap.style.height = open ? descWrap.scrollHeight + "px" : "0px";
-          descWrap.style.opacity = open ? "1" : "0";
-        });
-        if (idx !== 0) {
-          descWrap.style.height = "0px";
-          descWrap.style.opacity = "0";
-        } else {
-          row.classList.add("is-open");
-        }
-      }
-
-      list.appendChild(row);
+      grid.appendChild(card);
     });
   }
 
@@ -133,28 +100,30 @@
   }
 
   function renderExperience() {
-    const list = document.getElementById("experience-list");
-    if (!list || !Array.isArray(data.experience)) return;
-    list.textContent = "";
+    const grid = document.getElementById("experience-list");
+    if (!grid || !Array.isArray(data.experience)) return;
+    grid.textContent = "";
 
-    data.experience.forEach((rowItem) => {
-      const row = el("div", "experience-row");
-      row.appendChild(el("div", "exp-years", rowItem.period));
+    data.experience.forEach((item) => {
+      const card = el("article", "glass-card tilt-card experience-glass-card");
+      card.appendChild(el("div", "card-sheen"));
 
-      const roleCol = el("div");
-      roleCol.appendChild(el("div", "exp-role", rowItem.role));
-      if (rowItem.company) {
-        roleCol.appendChild(el("div", "exp-company", rowItem.company));
+      const head = el("div", "exp-card-head");
+      head.appendChild(el("span", "exp-years", item.period));
+      if (item.company) {
+        head.appendChild(el("span", "exp-company", item.company));
       }
-      row.appendChild(roleCol);
+      card.appendChild(head);
+
+      card.appendChild(el("h3", "exp-role", item.role));
 
       const ul = el("ul", "exp-skills-list");
-      (rowItem.skills || []).forEach((skill) => {
+      (item.skills || []).forEach((skill) => {
         ul.appendChild(el("li", "skill-tag", skill));
       });
-      row.appendChild(ul);
+      card.appendChild(ul);
 
-      list.appendChild(row);
+      grid.appendChild(card);
     });
   }
 
@@ -166,8 +135,9 @@
     grid.classList.toggle("is-single", data.projects.length <= 1);
 
     data.projects.forEach((project) => {
-      const card = el("article", "project-card");
+      const card = el("article", "glass-card tilt-card project-card");
       card.dataset.cursorHover = "true";
+      card.appendChild(el("div", "card-sheen"));
 
       const imgWrap = el("a", "project-image-wrapper");
       imgWrap.href = `project.html?project=${encodeURIComponent(project.slug)}`;
@@ -224,8 +194,8 @@
   function createSocialSvg(label) {
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("width", "20");
-    svg.setAttribute("height", "20");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
@@ -291,12 +261,11 @@
     if (!header || document.body.classList.contains("project-detail-body")) return;
 
     function onScroll() {
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
+      if (window.innerWidth <= 768) {
         header.classList.remove("scrolled");
         return;
       }
-      header.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.8);
+      header.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.7);
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -492,6 +461,7 @@
 
     const hero = document.getElementById("hero");
     const portrait = document.querySelector(".hero-portrait-wrapper");
+    const ring = document.querySelector(".hero-glass-ring");
     const glow = document.querySelector(".hero-portrait-glow");
     const greeting = document.querySelector(".hero-bg-text");
     if (!hero || (!portrait && !greeting)) return;
@@ -521,7 +491,6 @@
       curNx += (targetNx - curNx) * 0.08;
       curNy += (targetNy - curNy) * 0.08;
 
-      // Subtle continuous 3D float combined with smooth mouse 3D tilt
       const floatY = Math.sin(phase) * 5;
       const floatRotY = Math.cos(phase * 0.7) * 2.2;
 
@@ -530,13 +499,17 @@
         const rotX = curNy * -12;
         const tx = curNx * 22;
         const ty = curNy * 14 + floatY;
-        portrait.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 24px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+        portrait.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 28px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
       } else if (portrait) {
         portrait.style.transform = "";
       }
 
+      if (ring && window.innerWidth > 680) {
+        ring.style.transform = `perspective(1100px) translate3d(${curNx * -14}px, ${curNy * -10}px, 0) rotateY(${curNx * 8}deg)`;
+      }
+
       if (glow && window.innerWidth > 680) {
-        glow.style.transform = `translate3d(${curNx * -26}px, ${curNy * -18}px, 0)`;
+        glow.style.transform = `translate3d(${curNx * -28}px, ${curNy * -20}px, 0)`;
       }
 
       if (greeting && window.innerWidth > 680) {
@@ -549,61 +522,25 @@
     requestAnimationFrame(animate3D);
   }
 
-  function initVisionScene() {
+  function init3DCards() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 9;
+        const ry = (px - 0.5) * 9;
+        card.style.setProperty("--mx", `${px * 100}%`);
+        card.style.setProperty("--my", `${py * 100}%`);
+        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
 
-    const header = document.getElementById("site-header");
-    const stage = document.getElementById("vision-stage");
-    const bg = document.getElementById("vision-bg");
-    const scrim = document.getElementById("vision-scrim");
-    const mesh = document.querySelector(".vision-media-mesh");
-    const heading = document.getElementById("vision-heading");
-    const subcopy = document.getElementById("vision-subcopy");
-    const statsNums = document.querySelectorAll(".stat-num");
-    const statsLabels = document.querySelectorAll(".stat-label, .vision-stats-tag");
-    if (!stage || !bg || !scrim) return;
-
-    ScrollTrigger.create({
-      trigger: stage,
-      start: "top top",
-      end: "+=110%",
-      pin: true,
-      scrub: true,
-      onToggle: (self) => {
-        if (header) header.classList.toggle("nav-hidden", self.isActive);
-      },
-      onUpdate: (self) => {
-        const p = self.progress;
-        const ramp = 0.3;
-        let darkFactor = 1;
-        if (p < ramp) darkFactor = p / ramp;
-        else if (p > 1 - ramp) darkFactor = (1 - p) / ramp;
-        darkFactor = Math.max(0, Math.min(1, darkFactor));
-
-        bg.style.opacity = String(darkFactor);
-        scrim.style.opacity = String(darkFactor);
-
-        if (mesh) {
-          const scale = 1.12 - p * 0.12;
-          mesh.style.transform = `scale(${scale})`;
-        }
-
-        const headingInk = darkFactor > 0.4 ? "#FFFFFF" : "#F3F3F5";
-        const mutedInk =
-          darkFactor > 0.4
-            ? `rgba(255, 255, 255, ${0.65 + darkFactor * 0.25})`
-            : "#A0A0A8";
-
-        if (heading) heading.style.color = headingInk;
-        if (subcopy) subcopy.style.color = mutedInk;
-        statsNums.forEach((n) => (n.style.color = headingInk));
-        statsLabels.forEach((l) => (l.style.color = mutedInk));
-      }
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
     });
   }
 
@@ -613,11 +550,11 @@
     const gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
-    gsap.from(".hero-large-text, .hero-specialization, .opportunity-badge", {
+    gsap.from(".hero-large-text, .hero-specialization, .opportunity-badge, .hero-cta-row", {
       y: 24,
       opacity: 0,
-      duration: 0.9,
-      stagger: 0.1,
+      duration: 0.85,
+      stagger: 0.08,
       ease: "power3.out"
     });
 
@@ -639,8 +576,6 @@
         }
       });
     });
-
-    initVisionScene();
   }
 
   async function initProjectDetailPage() {
@@ -665,7 +600,6 @@
     if (statusEl) {
       const isLive = (project.status || "").toLowerCase() === "live";
       statusEl.className = `project-status ${isLive ? "is-live" : "is-code"}`;
-      statusEl.style.position = "static";
       statusEl.textContent = project.status || "PROJECT";
     }
     if (titleEl) titleEl.textContent = project.title;
@@ -683,14 +617,14 @@
     if (linksEl) {
       linksEl.textContent = "";
       if (project.liveUrl) {
-        const a = el("a", "btn-pill primary", "Visit Live Site ↗");
+        const a = el("a", "btn-pill primary-mint", "Visit Live Site ↗");
         a.href = project.liveUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         linksEl.appendChild(a);
       }
       if (project.codeUrl) {
-        const a = el("a", "btn-pill secondary", "View Code ↗");
+        const a = el("a", "btn-pill glass-btn", "View Code ↗");
         a.href = project.codeUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
@@ -735,6 +669,7 @@
     initHeroParticles();
     initCustomCursor();
     initHeroParallax();
+    init3DCards();
     initAnimations();
   });
 })();

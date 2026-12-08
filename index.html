@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-<meta name="google-site-verification" content="mIkEOLHIs5XOYvtbIUvPBeIW9NygtTnSvKRIkPp4vNI" />
-
   <title>Tharun Kumar K — Full Stack, AI &amp; Cloud Developer</title>
   <meta
     name="description"
@@ -15,19 +12,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <!-- Custom Dual-Layer Liquid Cursor -->
+  <!-- Global Floating Light-Green Aurora Backdrop -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-grid"></div>
+  </div>
+
+  <!-- Custom Liquid Cursor Follower -->
   <div id="custom-cursor-follower" aria-hidden="true">
     <span class="cursor-dot"></span>
     <span class="cursor-pill">VIEW</span>
   </div>
 
-  <!-- Header / Dynamic Island Navbar -->
+  <!-- Floating Aurora Glass Navbar -->
   <header id="site-header">
     <div class="container nav-container">
       <a href="#hero" class="logo" data-bind="brandName">Tharun.</a>
@@ -35,16 +40,16 @@
       <nav id="main-navigation" aria-label="Primary Navigation">
         <ul>
           <li><a href="#hero" class="nav-link active">Home</a></li>
-          <li><a href="#about" class="nav-link">About Me</a></li>
-          <li><a href="#projects" class="nav-link">Works</a></li>
-          <li><a href="#vision" class="nav-link">About</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#vision" class="nav-link">Vision</a></li>
           <li><a href="#experience" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-pill secondary js-open-contact">Contact</button>
+        <button type="button" class="btn-pill glass-btn js-open-contact">Contact</button>
         <button
           id="mobile-menu-toggle"
           class="hamburger-btn"
@@ -60,34 +65,32 @@
     </div>
   </header>
 
-  <!-- Full-screen Mobile Menu Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
     <button type="button" class="mobile-drawer-close" aria-label="Close menu">&times;</button>
     <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
       <a href="#about" class="mobile-nav-link">ABOUT</a>
       <a href="#services" class="mobile-nav-link">SERVICES</a>
       <a href="#experience" class="mobile-nav-link">SKILLS</a>
-      <a href="#projects" class="mobile-nav-link">WORKS</a>
+      <a href="#projects" class="mobile-nav-link">PROJECTS</a>
       <button type="button" class="mobile-nav-link js-open-contact">CONTACT</button>
     </nav>
   </div>
 
   <main>
-    <!-- 1. HERO -->
+    <!-- 1. HERO (3D Aurora Glassmorphism) -->
     <section id="hero">
-      <div class="hero-grid-pattern" aria-hidden="true"></div>
-      <div class="hero-portrait-glow" aria-hidden="true"></div>
       <canvas id="hero-particles-canvas" aria-hidden="true"></canvas>
+      <div class="hero-portrait-glow" aria-hidden="true"></div>
 
-      <!-- Background italic script -->
       <div class="hero-bg-text" aria-hidden="true">
         <span data-bind="heroGreeting">hey, there</span>
       </div>
 
-      <!-- 2-Column Hero Grid (Left: Name & Info, Right: Portrait directly under Contact) -->
       <div class="container hero-container-grid">
+        <!-- Left Column (below Home) -->
         <div class="hero-grid-col left">
-          <div class="opportunity-badge">
+          <div class="opportunity-badge glass-pill">
             <span class="badge-dot" aria-hidden="true"></span>
             <span data-bind="availabilityText">Available for new opportunities</span>
           </div>
@@ -100,67 +103,100 @@
           <p class="hero-specialization" data-bind="heroSpecialization">
             Specialized in Full Stack Development, AI Engineering, Cloud Computing, and Modern Web Applications.
           </p>
+
           <p class="hero-large-text right-align" data-bind="heroRole">
-            FULL STACK<br />DEVELOPER
+            FULL STACK DEVELOPER
           </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-pill primary-mint">Explore Projects &darr;</a>
+            <button type="button" class="btn-pill glass-btn js-open-contact">Let's Connect</button>
+          </div>
         </div>
 
+        <!-- Right Column (directly under Contact) -->
         <div class="hero-grid-col right">
-          <div class="hero-portrait-wrapper">
-            <img
-              id="hero-portrait-img"
-              src="profile-cutout.png?v=2"
-              alt="Portrait of Tharun Kumar K"
-              class="hero-portrait"
-            />
+          <div class="hero-portrait-stage">
+            <div class="hero-glass-ring" aria-hidden="true"></div>
+            <div class="hero-portrait-wrapper">
+              <img
+                id="hero-portrait-img"
+                src="profile-cutout.png?v=2"
+                alt="Portrait of Tharun Kumar K"
+                class="hero-portrait"
+              />
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. ABOUT ME -->
+    <!-- 2. ABOUT ME (3D Glassmorphic Split Panel) -->
     <section id="about">
       <div class="container">
-        <div class="about-grid">
-          <div class="about-intro">
-            <span class="section-tag">About Me</span>
+        <span class="section-tag">About Me</span>
+
+        <div class="about-glass-layout">
+          <div class="glass-card tilt-card about-main-card">
+            <div class="card-sheen" aria-hidden="true"></div>
             <h2 class="about-headline" id="about-headline">
               A builder at the intersection of
-              <span class="about-accent">full stack engineering</span> and
-              <span class="about-accent">intelligent systems</span>.
+              <span class="about-accent">full stack engineering</span>,
+              <span class="about-accent">AI systems</span>, and
+              <span class="about-accent">modern web craft</span>.
             </h2>
+            <div id="about-paragraphs" class="about-paragraphs-stack"></div>
           </div>
 
-          <div class="about-body">
-            <div id="about-paragraphs" class="about-paragraphs-stack"></div>
+          <div class="about-pillars-grid">
+            <div class="glass-card tilt-card pillar-card">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <span class="pillar-index">01</span>
+              <h3>Full Stack Development</h3>
+              <p>End-to-end web apps, APIs, and database architecture.</p>
+            </div>
+            <div class="glass-card tilt-card pillar-card">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <span class="pillar-index">02</span>
+              <h3>AI Engineering</h3>
+              <p>Intelligent workflows, LLM features, and automation.</p>
+            </div>
+            <div class="glass-card tilt-card pillar-card">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <span class="pillar-index">03</span>
+              <h3>Cloud Computing</h3>
+              <p>Scalable deployments, networking, and reliability.</p>
+            </div>
+            <div class="glass-card tilt-card pillar-card">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <span class="pillar-index">04</span>
+              <h3>Modern Web Apps</h3>
+              <p>Responsive UI, 3D motion, and SEO performance.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. SERVICES -->
+    <!-- 3. SERVICES / CAPABILITIES (2x2 3D Tilt Glass Cards) -->
     <section id="services">
       <div class="container">
         <h2 class="section-tag" data-bind="servicesTitle">I can help you with</h2>
-        <div id="services-list" class="services-list"></div>
+        <div id="services-list" class="services-bento-grid"></div>
       </div>
     </section>
 
-    <!-- 4. MY PHILOSOPHY / VISION (Pinned Scene) -->
+    <!-- 4. PHILOSOPHY & METRICS (Aurora Glass Showcase) -->
     <section id="vision">
-      <div class="vision-stage" id="vision-stage">
-        <div class="vision-bg" id="vision-bg" aria-hidden="true">
-          <div class="vision-media-mesh"></div>
-        </div>
-        <div class="vision-scrim" id="vision-scrim" aria-hidden="true"></div>
-
-        <div class="container vision-grid">
-          <div class="vision-info">
-            <div class="vision-title-group">
+      <div class="container">
+        <div class="glass-card vision-glass-stage" id="vision-stage">
+          <div class="vision-aurora-layer" aria-hidden="true"></div>
+          <div class="vision-grid">
+            <div class="vision-info">
               <span class="section-tag vision-tag">My Philosophy</span>
               <h2 class="vision-title" id="vision-heading">Turning My Vision</h2>
               <p class="vision-subtitle" id="vision-subcopy">
-                into solid digital products powered by full stack engineering, AI, and cloud architecture.
+                into solid digital products powered by full stack engineering, AI systems, and modern cloud architecture.
               </p>
             </div>
 
@@ -173,19 +209,20 @@
       </div>
     </section>
 
-    <!-- 5. SKILLS & EXPERTISE -->
+    <!-- 5. SKILLS & EXPERTISE (3D Glass Cards) -->
     <section id="experience">
       <div class="container">
-        <h2 class="section-tag">Experience &amp; Skills</h2>
-        <div id="experience-list" class="experience-list"></div>
+        <h2 class="section-tag">Skills &amp; Expertise</h2>
+        <div id="experience-list" class="experience-glass-grid"></div>
       </div>
     </section>
 
-    <!-- 6. PROJECTS -->
+    <!-- 6. PROJECTS (3D Tilt Aurora Glass Showcase) -->
     <section id="projects">
       <div class="container">
         <div class="projects-head">
-          <h2 class="projects-title">Projects</h2>
+          <span class="section-tag">Selected Works</span>
+          <h2 class="projects-title">Featured Projects</h2>
         </div>
 
         <div id="projects-grid" class="projects-grid"></div>
@@ -195,20 +232,21 @@
 
   <!-- 7. FOOTER & CONTACT -->
   <footer id="contact">
-    <div class="container footer-content">
-      <h2 class="footer-cta-text" data-bind="footerCta">
-        Ready to bring your next product vision to life?
-      </h2>
-
-      <div class="footer-cta-row">
-        <button type="button" class="btn-pill primary js-open-contact">Get in touch</button>
+    <div class="container">
+      <div class="glass-card tilt-card footer-cta-card">
+        <div class="card-sheen" aria-hidden="true"></div>
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="footer-cta-text" data-bind="footerCta">
+          Ready to bring your next product vision to life?
+        </h2>
+        <div class="footer-cta-row">
+          <button type="button" class="btn-pill primary-mint js-open-contact">Start a Conversation</button>
+        </div>
       </div>
 
       <div class="footer-bottom">
         <a href="#hero" class="footer-logo" data-bind="brandName">Tharun.</a>
-
         <div id="footer-socials" class="social-links" aria-label="Social Links"></div>
-
         <p class="copyright" data-bind="copyright">&copy; 2026 Tharun Kumar K. All rights reserved.</p>
       </div>
     </div>
@@ -223,7 +261,7 @@
     aria-labelledby="contact-modal-title"
     aria-hidden="true"
   >
-    <div class="modal-window">
+    <div class="modal-window glass-card">
       <button type="button" id="close-contact-modal" class="close-btn" aria-label="Close modal">
         &times;
       </button>
@@ -254,7 +292,7 @@
           <textarea id="contact-message" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
         </div>
 
-        <button type="submit" id="contact-submit-btn" class="btn-pill primary modal-submit-btn">
+        <button type="submit" id="contact-submit-btn" class="btn-pill primary-mint modal-submit-btn">
           Send Message
         </button>
         <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
@@ -264,7 +302,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="portfolio-data.js" defer></script>
-  <script src="main.js" defer></script>
+  <script src="portfolio-data.js?v=3" defer></script>
+  <script src="main.js?v=3" defer></script>
 </body>
 </html>
