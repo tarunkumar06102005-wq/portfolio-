@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
   heroRole: "FULL STACK DEVELOPER",
   heroSpecialization:
     "Specialized in Full Stack Development, AI Engineering, Cloud Computing, and Modern Web Applications.",
-  portraitImage: "profile-cutout.png?v=2",
+  portraitImage: "profile-cutout.png?v=3",
   portraitAlt: "Portrait of Tharun Kumar K",
 
   // 2. About Me Section (Zero education details — strictly skills & craft)
