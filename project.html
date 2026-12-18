@@ -3,35 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Details — Tharun Kumar K</title>
+  <title>Project Details — Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body class="project-detail-body">
-  <div class="bento-backdrop" aria-hidden="true">
-    <div class="glow-blob blob-cyan"></div>
-    <div class="glow-blob blob-violet"></div>
-    <div class="dot-matrix"></div>
-  </div>
-
   <header id="site-header">
     <div class="container nav-container">
       <a href="index.html" class="logo" data-bind="brandName">Tharun.</a>
       <div class="nav-actions">
-        <a href="index.html#projects" class="btn-pill outline-cyan">&larr; Back</a>
+        <a href="index.html#projects" class="btn-pill secondary">&larr; Back</a>
       </div>
     </div>
   </header>
 
   <main class="project-detail-main">
     <div class="container project-detail-container" id="project-detail-root">
-      <div class="bento-tile project-detail-hero-card">
+      <div class="project-detail-header">
         <span id="pd-status" class="project-status">PROJECT</span>
         <h1 id="pd-title" class="project-detail-title">Loading project...</h1>
         <p id="pd-summary" class="project-detail-summary"></p>
@@ -40,11 +34,11 @@
         <div id="pd-links" class="project-detail-actions"></div>
       </div>
 
-      <div class="bento-tile project-detail-media">
+      <div class="project-detail-media">
         <img id="pd-image" src="yc-menswear.png" alt="Project preview" />
       </div>
 
-      <article class="bento-tile project-readme-card">
+      <article class="project-readme-card">
         <span class="section-tag">Project Documentation</span>
         <div id="pd-readme" class="readme-body">
           Loading details...
@@ -53,7 +47,7 @@
     </div>
   </main>
 
-  <script src="portfolio-data.js?v=6" defer></script>
-  <script src="main.js?v=5" defer></script>
+  <script src="portfolio-data.js?v=7" defer></script>
+  <script src="main.js?v=7" defer></script>
 </body>
 </html>
