@@ -12,27 +12,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
-  <!-- Global Floating Light-Green Aurora Backdrop -->
-  <div class="aurora-backdrop" aria-hidden="true">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-    <div class="aurora-grid"></div>
+  <!-- Midnight Navy + Cyan/Violet Dot-Matrix Backdrop -->
+  <div class="bento-backdrop" aria-hidden="true">
+    <div class="glow-blob blob-cyan"></div>
+    <div class="glow-blob blob-violet"></div>
+    <div class="dot-matrix"></div>
   </div>
 
-  <!-- Custom Liquid Cursor Follower -->
+  <!-- Custom Cursor Follower -->
   <div id="custom-cursor-follower" aria-hidden="true">
     <span class="cursor-dot"></span>
     <span class="cursor-pill">VIEW</span>
   </div>
 
-  <!-- Floating Aurora Glass Navbar -->
+  <!-- Header -->
   <header id="site-header">
     <div class="container nav-container">
       <a href="#hero" class="logo" data-bind="brandName">Tharun.</a>
@@ -42,14 +41,13 @@
           <li><a href="#hero" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#vision" class="nav-link">Vision</a></li>
           <li><a href="#experience" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-pill glass-btn js-open-contact">Contact</button>
+        <button type="button" class="btn-pill outline-cyan js-open-contact">Contact</button>
         <button
           id="mobile-menu-toggle"
           class="hamburger-btn"
@@ -78,7 +76,7 @@
   </div>
 
   <main>
-    <!-- 1. HERO (3D Aurora Glassmorphism) -->
+    <!-- 1. HERO (Left: Name & Info below Home, Right: 3D Portrait below Contact) -->
     <section id="hero">
       <canvas id="hero-particles-canvas" aria-hidden="true"></canvas>
       <div class="hero-portrait-glow" aria-hidden="true"></div>
@@ -88,9 +86,8 @@
       </div>
 
       <div class="container hero-container-grid">
-        <!-- Left Column (below Home) -->
         <div class="hero-grid-col left">
-          <div class="opportunity-badge glass-pill">
+          <div class="opportunity-badge">
             <span class="badge-dot" aria-hidden="true"></span>
             <span data-bind="availabilityText">Available for new opportunities</span>
           </div>
@@ -109,19 +106,21 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#projects" class="btn-pill primary-mint">Explore Projects &darr;</a>
-            <button type="button" class="btn-pill glass-btn js-open-contact">Let's Connect</button>
+            <a href="#projects" class="btn-pill primary-cyber">Explore Projects &darr;</a>
+            <button type="button" class="btn-pill outline-cyan js-open-contact">Let's Connect</button>
           </div>
         </div>
 
-        <!-- Right Column (directly under Contact) -->
         <div class="hero-grid-col right">
           <div class="hero-portrait-stage">
-            <div class="hero-glass-ring" aria-hidden="true"></div>
+            <canvas id="hero-3d-mesh" aria-hidden="true"></canvas>
+            <div class="hero-3d-orbit orbit-cyan" aria-hidden="true"></div>
+            <div class="hero-3d-orbit orbit-violet" aria-hidden="true"></div>
+            <div class="hero-cyber-frame" aria-hidden="true"></div>
             <div class="hero-portrait-wrapper">
               <img
                 id="hero-portrait-img"
-                src="profile-cutout.png?v=3"
+                src="profile-cutout.png?v=6"
                 alt="Portrait of Tharun Kumar K"
                 class="hero-portrait"
               />
@@ -131,14 +130,41 @@
       </div>
     </section>
 
-    <!-- 2. ABOUT ME (3D Glassmorphic Split Panel) -->
+    <!-- KINETIC CAPABILITY TICKER -->
+    <div class="ticker-band" aria-label="Core Specializations">
+      <div class="ticker-track">
+        <span>FULL STACK DEVELOPMENT</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>AI ENGINEERING</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>CLOUD COMPUTING</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>MODERN WEB APPLICATIONS</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>FULL STACK DEVELOPMENT</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>AI ENGINEERING</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>CLOUD COMPUTING</span>
+        <span class="ticker-sep">&#10022;</span>
+        <span>MODERN WEB APPLICATIONS</span>
+        <span class="ticker-sep">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- 2. BENTO STUDIO OVERVIEW (About + Developer Spec Card + Live Stats) -->
     <section id="about">
       <div class="container">
-        <span class="section-tag">About Me</span>
+        <div class="section-heading-bar">
+          <span class="section-tag">About &amp; Overview</span>
+          <span class="section-index">01 / STUDIO</span>
+        </div>
 
-        <div class="about-glass-layout">
-          <div class="glass-card tilt-card about-main-card">
-            <div class="card-sheen" aria-hidden="true"></div>
+        <div class="bento-overview-grid">
+          <!-- Tile 1: Main About Bio (7 cols) -->
+          <div class="bento-tile tilt-card span-7 about-bento-tile">
+            <div class="tile-glow" aria-hidden="true"></div>
+            <span class="tile-kicker">Profile</span>
             <h2 class="about-headline" id="about-headline">
               A builder at the intersection of
               <span class="about-accent">full stack engineering</span>,
@@ -148,81 +174,76 @@
             <div id="about-paragraphs" class="about-paragraphs-stack"></div>
           </div>
 
-          <div class="about-pillars-grid">
-            <div class="glass-card tilt-card pillar-card">
-              <div class="card-sheen" aria-hidden="true"></div>
-              <span class="pillar-index">01</span>
-              <h3>Full Stack Development</h3>
-              <p>End-to-end web apps, APIs, and database architecture.</p>
+          <!-- Tile 2: Code Spec Card (5 cols) -->
+          <div class="bento-tile tilt-card span-5 code-bento-tile">
+            <div class="tile-glow" aria-hidden="true"></div>
+            <div class="code-window-bar">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-filename">tharun.stack.ts</span>
             </div>
-            <div class="glass-card tilt-card pillar-card">
-              <div class="card-sheen" aria-hidden="true"></div>
-              <span class="pillar-index">02</span>
-              <h3>AI Engineering</h3>
-              <p>Intelligent workflows, LLM features, and automation.</p>
-            </div>
-            <div class="glass-card tilt-card pillar-card">
-              <div class="card-sheen" aria-hidden="true"></div>
-              <span class="pillar-index">03</span>
-              <h3>Cloud Computing</h3>
-              <p>Scalable deployments, networking, and reliability.</p>
-            </div>
-            <div class="glass-card tilt-card pillar-card">
-              <div class="card-sheen" aria-hidden="true"></div>
-              <span class="pillar-index">04</span>
-              <h3>Modern Web Apps</h3>
-              <p>Responsive UI, 3D motion, and SEO performance.</p>
-            </div>
+            <pre class="code-snippet"><code><span class="tk-kw">const</span> <span class="tk-var">developer</span> = {
+  <span class="tk-key">name</span>: <span class="tk-str">"Tharun Kumar K"</span>,
+  <span class="tk-key">role</span>: <span class="tk-str">"Full Stack Developer"</span>,
+  <span class="tk-key">focus</span>: [
+    <span class="tk-str">"Full Stack Development"</span>,
+    <span class="tk-str">"AI Engineering"</span>,
+    <span class="tk-str">"Cloud Computing"</span>,
+    <span class="tk-str">"Modern Web Applications"</span>
+  ],
+  <span class="tk-key">status</span>: <span class="tk-bool">"Available"</span>
+};</code></pre>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3. SERVICES / CAPABILITIES (2x2 3D Tilt Glass Cards) -->
-    <section id="services">
-      <div class="container">
-        <h2 class="section-tag" data-bind="servicesTitle">I can help you with</h2>
-        <div id="services-list" class="services-bento-grid"></div>
-      </div>
-    </section>
-
-    <!-- 4. PHILOSOPHY & METRICS (Aurora Glass Showcase) -->
-    <section id="vision">
-      <div class="container">
-        <div class="glass-card vision-glass-stage" id="vision-stage">
-          <div class="vision-aurora-layer" aria-hidden="true"></div>
-          <div class="vision-grid">
-            <div class="vision-info">
-              <span class="section-tag vision-tag">My Philosophy</span>
+          <!-- Tile 3: Stats Strip (12 cols split into 3 tiles) -->
+          <div class="bento-tile span-12 vision-bento-strip" id="vision">
+            <div class="vision-strip-left">
+              <span class="tile-kicker">My Philosophy</span>
               <h2 class="vision-title" id="vision-heading">Turning My Vision</h2>
               <p class="vision-subtitle" id="vision-subcopy">
                 into solid digital products powered by full stack engineering, AI systems, and modern cloud architecture.
               </p>
             </div>
-
-            <div class="vision-stats-group">
-              <span class="section-tag vision-stats-tag">Performance Statistics</span>
-              <div id="vision-stats" class="stats-container"></div>
-            </div>
+            <div id="vision-stats" class="stats-bento-trio"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. SKILLS & EXPERTISE (3D Glass Cards) -->
-    <section id="experience">
+    <!-- 3. SERVICES / CAPABILITIES (Asymmetric 7/5 + 5/7 Bento Grid) -->
+    <section id="services">
       <div class="container">
-        <h2 class="section-tag">Skills &amp; Expertise</h2>
-        <div id="experience-list" class="experience-glass-grid"></div>
+        <div class="section-heading-bar">
+          <span class="section-tag" data-bind="servicesTitle">I can help you with</span>
+          <span class="section-index">02 / CAPABILITIES</span>
+        </div>
+
+        <div id="services-list" class="services-asymmetric-grid"></div>
       </div>
     </section>
 
-    <!-- 6. PROJECTS (3D Tilt Aurora Glass Showcase) -->
+    <!-- 4. SKILLS & EXPERTISE (Interactive Filterable Bento Matrix) -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading-bar">
+          <span class="section-tag">Skills &amp; Expertise</span>
+          <span class="section-index">03 / TECH MATRIX</span>
+        </div>
+
+        <div id="experience-list" class="skills-bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS -->
     <section id="projects">
       <div class="container">
-        <div class="projects-head">
-          <span class="section-tag">Selected Works</span>
-          <h2 class="projects-title">Featured Projects</h2>
+        <div class="section-heading-bar">
+          <div>
+            <span class="section-tag">Selected Works</span>
+            <h2 class="projects-title">Featured Projects</h2>
+          </div>
+          <span class="section-index">04 / LIVE BUILDS</span>
         </div>
 
         <div id="projects-grid" class="projects-grid"></div>
@@ -230,17 +251,17 @@
     </section>
   </main>
 
-  <!-- 7. FOOTER & CONTACT -->
+  <!-- FOOTER & CONTACT -->
   <footer id="contact">
     <div class="container">
-      <div class="glass-card tilt-card footer-cta-card">
-        <div class="card-sheen" aria-hidden="true"></div>
+      <div class="bento-tile tilt-card footer-cta-card">
+        <div class="tile-glow" aria-hidden="true"></div>
         <span class="section-tag">Get In Touch</span>
         <h2 class="footer-cta-text" data-bind="footerCta">
           Ready to bring your next product vision to life?
         </h2>
         <div class="footer-cta-row">
-          <button type="button" class="btn-pill primary-mint js-open-contact">Start a Conversation</button>
+          <button type="button" class="btn-pill primary-cyber js-open-contact">Start a Conversation</button>
         </div>
       </div>
 
@@ -261,7 +282,7 @@
     aria-labelledby="contact-modal-title"
     aria-hidden="true"
   >
-    <div class="modal-window glass-card">
+    <div class="modal-window bento-tile">
       <button type="button" id="close-contact-modal" class="close-btn" aria-label="Close modal">
         &times;
       </button>
@@ -292,7 +313,7 @@
           <textarea id="contact-message" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
         </div>
 
-        <button type="submit" id="contact-submit-btn" class="btn-pill primary-mint modal-submit-btn">
+        <button type="submit" id="contact-submit-btn" class="btn-pill primary-cyber modal-submit-btn">
           Send Message
         </button>
         <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
@@ -302,7 +323,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="portfolio-data.js?v=3" defer></script>
-  <script src="main.js?v=3" defer></script>
+  <script src="portfolio-data.js?v=6" defer></script>
+  <script src="main.js?v=5" defer></script>
 </body>
 </html>

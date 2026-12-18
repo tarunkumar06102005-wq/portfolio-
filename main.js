@@ -1,5 +1,5 @@
 /* ==========================================================================
-   3D Aurora Glassmorphism Renderer, 3D Card Tilt & Interactions
+   Bento Studio Renderer, Live 3D Wireframe Mesh, 3D Card Tilt & Interactions
    ========================================================================== */
 
 (function () {
@@ -68,8 +68,8 @@
     grid.textContent = "";
 
     data.services.forEach((item) => {
-      const card = el("article", "glass-card tilt-card service-glass-card");
-      card.appendChild(el("div", "card-sheen"));
+      const card = el("article", "bento-tile tilt-card service-bento-card");
+      card.appendChild(el("div", "tile-glow"));
 
       const top = el("div", "service-card-top");
       top.appendChild(el("span", "service-num", item.num));
@@ -105,8 +105,8 @@
     grid.textContent = "";
 
     data.experience.forEach((item) => {
-      const card = el("article", "glass-card tilt-card experience-glass-card");
-      card.appendChild(el("div", "card-sheen"));
+      const card = el("article", "bento-tile tilt-card experience-glass-card");
+      card.appendChild(el("div", "tile-glow"));
 
       const head = el("div", "exp-card-head");
       head.appendChild(el("span", "exp-years", item.period));
@@ -135,9 +135,9 @@
     grid.classList.toggle("is-single", data.projects.length <= 1);
 
     data.projects.forEach((project) => {
-      const card = el("article", "glass-card tilt-card project-card");
+      const card = el("article", "bento-tile tilt-card project-card");
       card.dataset.cursorHover = "true";
-      card.appendChild(el("div", "card-sheen"));
+      card.appendChild(el("div", "tile-glow"));
 
       const imgWrap = el("a", "project-image-wrapper");
       imgWrap.href = `project.html?project=${encodeURIComponent(project.slug)}`;
@@ -390,12 +390,12 @@
     resize();
     window.addEventListener("resize", resize);
 
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 38; i++) {
       pts.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36
       });
     }
 
@@ -410,7 +410,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = i % 2 === 0 ? "rgba(187, 247, 208, 0.55)" : "rgba(134, 239, 172, 0.42)";
+        ctx.fillStyle = i % 2 === 0 ? "rgba(250, 204, 21, 0.58)" : "rgba(249, 115, 22, 0.52)";
         ctx.fill();
 
         for (let j = i + 1; j < pts.length; j++) {
@@ -420,7 +420,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = "rgba(187, 247, 208, 0.11)";
+            ctx.strokeStyle = "rgba(253, 224, 71, 0.11)";
             ctx.stroke();
           }
         }
@@ -429,6 +429,102 @@
     }
 
     requestAnimationFrame(loop);
+  }
+
+  // Real-time rotating 3D geometric octahedron/cube mesh behind the portrait
+  function init3DGraphicMesh() {
+    const canvas = document.getElementById("hero-3d-mesh");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    function resize() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // 3D vertices of an icosahedron-inspired crystal + outer cube
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+    ];
+    const edges = [
+      [0, 11], [0, 5], [0, 1], [0, 7], [0, 10],
+      [1, 5], [5, 11], [11, 10], [10, 7], [7, 1],
+      [3, 9], [3, 4], [3, 2], [3, 6], [3, 8],
+      [4, 9], [2, 4], [6, 2], [8, 6], [9, 8],
+      [4, 5], [2, 11], [6, 10], [8, 7], [9, 1],
+      [4, 11], [2, 10], [6, 7], [8, 1], [9, 5]
+    ];
+
+    let ax = 0.4;
+    let ay = 0.2;
+    let mouseOffsetX = 0;
+    let mouseOffsetY = 0;
+
+    const hero = document.getElementById("hero");
+    if (hero && window.matchMedia("(pointer: fine)").matches) {
+      hero.addEventListener("mousemove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        mouseOffsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
+        mouseOffsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.6;
+      });
+    }
+
+    function project(v, rx, ry, scale) {
+      const x1 = v[0] * Math.cos(ry) - v[2] * Math.sin(ry);
+      const z1 = v[0] * Math.sin(ry) + v[2] * Math.cos(ry);
+      const y2 = v[1] * Math.cos(rx) - z1 * Math.sin(rx);
+      const z2 = v[1] * Math.sin(rx) + z1 * Math.cos(rx);
+      const fov = 5.2;
+      const factor = fov / (fov + z2);
+      return {
+        x: w * 0.56 + x1 * scale * factor,
+        y: h * 0.44 + y2 * scale * factor,
+        z: z2
+      };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ax += 0.0045;
+      ay += 0.007;
+
+      const scale = Math.min(w, h) * 0.22;
+      const projected = rawVerts.map((v) => project(v, ax + mouseOffsetY, ay + mouseOffsetX, scale));
+
+      edges.forEach(([a, b], idx) => {
+        const p1 = projected[a];
+        const p2 = projected[b];
+        const alpha = Math.max(0.08, Math.min(0.45, 0.28 - (p1.z + p2.z) * 0.06));
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle =
+          idx % 2 === 0
+            ? `rgba(250, 204, 21, ${alpha})`
+            : `rgba(249, 115, 22, ${alpha})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      });
+
+      projected.forEach((p, idx) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = idx % 2 === 0 ? "rgba(253, 224, 71, 0.8)" : "rgba(251, 146, 60, 0.8)";
+        ctx.fill();
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
   }
 
   function initCustomCursor() {
@@ -461,7 +557,7 @@
 
     const hero = document.getElementById("hero");
     const portrait = document.querySelector(".hero-portrait-wrapper");
-    const ring = document.querySelector(".hero-glass-ring");
+    const frame = document.querySelector(".hero-cyber-frame");
     const glow = document.querySelector(".hero-portrait-glow");
     const greeting = document.querySelector(".hero-bg-text");
     if (!hero || (!portrait && !greeting)) return;
@@ -499,13 +595,13 @@
         const rotX = curNy * -12;
         const tx = curNx * 22;
         const ty = curNy * 14 + floatY;
-        portrait.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 28px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+        portrait.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 32px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
       } else if (portrait) {
         portrait.style.transform = "";
       }
 
-      if (ring && window.innerWidth > 680) {
-        ring.style.transform = `perspective(1100px) translate3d(${curNx * -14}px, ${curNy * -10}px, 0) rotateY(${curNx * 8}deg)`;
+      if (frame && window.innerWidth > 680) {
+        frame.style.transform = `perspective(1000px) translate3d(${curNx * -14}px, ${curNy * -10}px, 0) rotateY(${-8 + curNx * 10}deg) rotateX(${3 - curNy * 8}deg)`;
       }
 
       if (glow && window.innerWidth > 680) {
@@ -617,14 +713,14 @@
     if (linksEl) {
       linksEl.textContent = "";
       if (project.liveUrl) {
-        const a = el("a", "btn-pill primary-mint", "Visit Live Site ↗");
+        const a = el("a", "btn-pill primary-cyber", "Visit Live Site ↗");
         a.href = project.liveUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         linksEl.appendChild(a);
       }
       if (project.codeUrl) {
-        const a = el("a", "btn-pill glass-btn", "View Code ↗");
+        const a = el("a", "btn-pill outline-cyan", "View Code ↗");
         a.href = project.codeUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
@@ -667,6 +763,7 @@
     renderProjects();
     renderFooterSocials();
     initHeroParticles();
+    init3DGraphicMesh();
     initCustomCursor();
     initHeroParallax();
     init3DCards();

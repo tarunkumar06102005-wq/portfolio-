@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
   heroRole: "FULL STACK DEVELOPER",
   heroSpecialization:
     "Specialized in Full Stack Development, AI Engineering, Cloud Computing, and Modern Web Applications.",
-  portraitImage: "profile-cutout.png?v=3",
+  portraitImage: "profile-cutout.png?v=6",
   portraitAlt: "Portrait of Tharun Kumar K",
 
   // 2. About Me Section (Zero education details — strictly skills & craft)
@@ -69,7 +69,7 @@ window.PORTFOLIO_DATA = {
     "into solid digital products powered by full stack engineering, AI systems, and modern cloud architecture.",
   stats: [
     { value: 4, suffix: "", label: "Core Technical Pillars" },
-    { value: 2, suffix: "", label: "Live Production Web Apps" },
+    { value: 3, suffix: "", label: "Live Production Web Apps" },
     { value: 100, suffix: "%", label: "Focus on Craft & Speed" }
   ],
 
@@ -133,6 +133,21 @@ window.PORTFOLIO_DATA = {
       githubRepo: "tarunkumar06102005-wq/golden-events",
       details:
         "Golden Events — Multi-page celebration & event styling web application.\n\nKey Features Implemented:\n- 5-page architecture (Home, Services, Gallery, Testimonials, Connect Us)\n- Inline site-wide search bar across services, packages, and gallery items\n- Interactive WhatsApp booking form generating structured event inquiries (service, date, venue, theme)\n- Filterable @golden._.events Reels & photo gallery with media preview cards\n- Direct click-to-call, Google Maps integration, and luxury dark-and-gold responsive design"
+    },
+    {
+      slug: "nail-bar",
+      title: "NAIL BAR Studio & Academy",
+      category: "web",
+      status: "Live",
+      summary:
+        "Multi-page luxury nail studio & ISO-certified academy platform featuring 8-tab nail art filtering, live design search, gallery lightbox, and pre-filled WhatsApp booking.",
+      image: "nailbar1.png",
+      tags: ["HTML5", "CSS3", "JavaScript", "Vercel"],
+      liveUrl: "https://nailbar1.vercel.app",
+      codeUrl: "",
+      githubRepo: "",
+      details:
+        "NAIL BAR by Pavithra Manjunath — Studio & Academy web application deployed on Vercel.\n\nKey Features Implemented:\n- Multi-page architecture with clean Vercel routing (/, /services, /gallery, /testimonials, /connect)\n- 8-category style filter tabs and live keyword search across 44+ nail art designs\n- Filterable 16-photo studio & academy gallery with interactive inspection cards\n- Query-parameter pre-filled Quick Booking form generating structured WhatsApp appointment requests\n- Embedded Google Maps, Google Reviews hub, and responsive editorial typography"
     }
   ],
 
